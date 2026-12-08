@@ -1,90 +1,51 @@
 #include <iostream>
 using namespace std;
 
-bool validSize(int r,int c)
-{
-    return r>=1&&r<=10&&c>=1&&c<=10;
-}
+int main() {
+    int a[10][10], b[10][10], c[10][10];
+    int r, col, i, j, k;
 
-void readMatrix(int m[10][10],int r,int c)
-{
-    for(int i=0;i<r;i++)
-        for(int j=0;j<c;j++)
-            cin>>m[i][j];
-}
+    cout << "Enter rows and columns (square matrix for multiplication): ";
+    cin >> r >> col;
 
-void printMatrix(int m[10][10],int r,int c)
-{
-    for(int i=0;i<r;i++)
-    {
-        for(int j=0;j<c;j++)
-            cout<<m[i][j]<<"\t";
-        cout<<endl;
-    }
-}
+    cout << "Enter matrix A:\n";
+    for (i = 0; i < r; i++)
+        for (j = 0; j < col; j++)
+            cin >> a[i][j];
 
-int main()
-{
-    int a[10][10],b[10][10];
-    int add[10][10],mul[10][10],trans[10][10];
-    int r1,c1,r2,c2;
+    cout << "Enter matrix B:\n";
+    for (i = 0; i < r; i++)
+        for (j = 0; j < col; j++)
+            cin >> b[i][j];
 
-    cout<<"Enter rows and columns of first matrix: ";
-    cin>>r1>>c1;
-    if(!validSize(r1,c1))
-    {
-        cout<<"Size must be between 1x1 and 10x10\n";
-        return 1;
+    // ADDITION
+    cout << "\nA + B:\n";
+    for (i = 0; i < r; i++) {
+        for (j = 0; j < col; j++) {
+            c[i][j] = a[i][j] + b[i][j];
+            cout << c[i][j] << " ";
+        }
+        cout << endl;
     }
 
-    cout<<"Enter first matrix:\n";
-    readMatrix(a,r1,c1);
-
-    cout<<"Enter rows and columns of second matrix: ";
-    cin>>r2>>c2;
-    if(!validSize(r2,c2))
-    {
-        cout<<"Size must be between 1x1 and 10x10\n";
-        return 1;
+    // MULTIPLICATION
+    cout << "\nA x B:\n";
+    for (i = 0; i < r; i++) {
+        for (j = 0; j < col; j++) {
+            c[i][j] = 0;
+            for (k = 0; k < col; k++)
+                c[i][j] = c[i][j] + a[i][k] * b[k][j];
+            cout << c[i][j] << " ";
+        }
+        cout << endl;
     }
 
-    cout<<"Enter second matrix:\n";
-    readMatrix(b,r2,c2);
-
-    if(r1==r2&&c1==c2)
-    {
-        for(int i=0;i<r1;i++)
-            for(int j=0;j<c1;j++)
-                add[i][j]=a[i][j]+b[i][j];
-
-        cout<<"\nAddition:\n";
-        printMatrix(add,r1,c1);
+    // TRANSPOSE of A
+    cout << "\nTranspose of A:\n";
+    for (i = 0; i < col; i++) {
+        for (j = 0; j < r; j++)
+            cout << a[j][i] << " ";
+        cout << endl;
     }
-    else
-        cout<<"\nAddition not possible\n";
-
-    if(c1==r2)
-    {
-        for(int i=0;i<r1;i++)
-            for(int j=0;j<c2;j++)
-            {
-                mul[i][j]=0;
-                for(int k=0;k<c1;k++)
-                    mul[i][j]+=a[i][k]*b[k][j];
-            }
-
-        cout<<"\nMultiplication:\n";
-        printMatrix(mul,r1,c2);
-    }
-    else
-        cout<<"\nMultiplication not possible\n";
-
-    for(int i=0;i<c1;i++)
-        for(int j=0;j<r1;j++)
-            trans[i][j]=a[j][i];
-
-    cout<<"\nTranspose of First Matrix:\n";
-    printMatrix(trans,c1,r1);
-
     return 0;
 }
